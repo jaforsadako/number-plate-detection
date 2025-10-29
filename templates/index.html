@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Plate Detection</title>
+</head>
+<body>
+    <h1>Upload an Image to Detect License Plate</h1>
+
+    <!-- Form to upload image -->
+    <form action="/" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required>
+        <button type="submit">Upload Image</button>
+    </form>
+
+    {% if detected_text %}
+        <h2>Detected License Plates:</h2>
+        <ul>
+            {% for text in detected_text %}
+                <li>{{ text }}</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Output Image:</h2>
+        <img src="{{ output_image_path }}" alt="Output Image with Bounding Boxes">
+    {% endif %}
+</body>
+</html>
